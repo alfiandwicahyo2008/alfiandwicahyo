@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Alfian</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body { background: var(--black); }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--dark2);
+      border: 1px solid var(--gray);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: cardIn 0.5s ease forwards;
+    }
+    .project-card:nth-child(1){animation-delay:0.05s}
+    .project-card:nth-child(2){animation-delay:0.15s}
+    .project-card:nth-child(3){animation-delay:0.25s}
+    .project-card:nth-child(4){animation-delay:0.35s}
+    @keyframes cardIn { to{opacity:1;transform:translateY(0)} }
+    .project-card:hover {
+      border-color: rgba(57,255,20,0.4);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(57,255,20,0.07);
+    }
+    .project-img {
+      height: 200px;
+      background: var(--dark3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: var(--gray2);
+    }
+    .project-img-placeholder i { font-size: 2.8rem; color: var(--green3); }
+    .project-img-placeholder span { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; }
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+    .project-card:hover .project-overlay { opacity: 1; }
+    .project-view-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: var(--black);
+      font-weight: 700;
+      font-family: var(--font-body);
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .project-view-btn:hover { transform: scale(1.05); }
+    .project-body { padding: 20px; }
+    .project-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--green-dim);
+      border: 1px solid rgba(57,255,20,0.25);
+      color: var(--green);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+    .project-name {
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .project-desc {
+      font-family: var(--font-text);
+      font-size: 0.82rem;
+      color: var(--gray3);
+      line-height: 1.6;
+    }
+    .project-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .project-tool {
+      background: var(--dark3);
+      border: 1px solid var(--gray2);
+      color: var(--gray3);
+      font-size: 0.68rem;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox-inner {
+      text-align: center;
+      max-width: 700px;
+      width: 100%;
+    }
+    .lightbox-placeholder {
+      width: 100%;
+      height: 380px;
+      background: var(--dark2);
+      border: 1px solid rgba(57,255,20,0.2);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .lightbox-placeholder i { font-size: 3rem; color: var(--green3); }
+    .lightbox-title {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 20px; right: 20px;
+      width: 40px; height: 40px;
+      background: var(--dark2);
+      border: 1px solid var(--gray);
+      border-radius: 10px;
+      color: var(--white);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .lightbox-close:hover { background: rgba(255,60,60,0.2); border-color: rgba(255,60,60,0.4); color: #ff5555; }
+
+    @media(max-width:650px) { .project-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand"><span class="brand-name">Alfian</span></div>
+    <div class="nav-right">
+      <a href="index.html#skill" class="back-btn" style="margin:0;">
+        <i class="fas fa-arrow-left"></i> Kembali
+      </a>
+    </div>
+  </nav>
+
+  <div class="subpage">
+    <h1 class="subpage-title" style="margin-bottom:12px;">
+      <i class="fas fa-paint-brush" style="margin-right:12px;"></i>Project Karya Saya
+    </h1>
+    <p style="color:var(--gray3);font-family:var(--font-text);font-size:0.88rem;margin-bottom:36px;letter-spacing:0.5px;">
+      Koleksi hasil karya desain grafis dan editing video yang telah saya buat.
+    </p>
+
+    <div class="project-grid">
+
+      <div class="project-card" onclick="openLightbox(0)">
+        <div class="project-img">
+          <div class="project-img-placeholder">
+            <i class="fas fa-image"></i>
+            <span>Karya 1</span>
+          </div>
+          <div class="project-overlay">
+            <button class="project-view-btn"><i class="fas fa-expand"></i> Lihat Karya</button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-cat-badge"><i class="fas fa-palette"></i> Desain Grafis</div>
+          <div class="project-name">Poster Desain</div>
+          <p class="project-desc">Desain poster kreatif menggunakan kombinasi tipografi dan komposisi warna yang estetik dan eye-catching.</p>
+          <div class="project-tools">
+            <span class="project-tool">PixelLab</span>
+            <span class="project-tool">Photoshop</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openLightbox(1)">
+        <div class="project-img">
+          <div class="project-img-placeholder">
+            <i class="fas fa-film"></i>
+            <span>Karya 2</span>
+          </div>
+          <div class="project-overlay">
+            <button class="project-view-btn"><i class="fas fa-expand"></i> Lihat Karya</button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-cat-badge"><i class="fas fa-film"></i> Video Editing</div>
+          <div class="project-name">Konten Video Kreatif</div>
+          <p class="project-desc">Editing video konten media sosial dengan transisi smooth, efek visual menarik, dan color grading profesional.</p>
+          <div class="project-tools">
+            <span class="project-tool">Alight Motion</span>
+            <span class="project-tool">CapCut</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openLightbox(2)">
+        <div class="project-img">
+          <div class="project-img-placeholder">
+            <i class="fas fa-vector-square"></i>
+            <span>Karya 3</span>
+          </div>
+          <div class="project-overlay">
+            <button class="project-view-btn"><i class="fas fa-expand"></i> Lihat Karya</button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-cat-badge"><i class="fas fa-palette"></i> Desain Grafis</div>
+          <div class="project-name">Desain Thumbnail</div>
+          <p class="project-desc">Thumbnail media sosial dengan tampilan bold, eye-catching, dan konsisten dengan identitas visual personal.</p>
+          <div class="project-tools">
+            <span class="project-tool">PixelLab</span>
+            <span class="project-tool">Photoshop</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openLightbox(3)">
+        <div class="project-img">
+          <div class="project-img-placeholder">
+            <i class="fas fa-photo-video"></i>
+            <span>Karya 4</span>
+          </div>
+          <div class="project-overlay">
+            <button class="project-view-btn"><i class="fas fa-expand"></i> Lihat Karya</button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-cat-badge"><i class="fas fa-film"></i> Video Editing</div>
+          <div class="project-name">Edit Video Quotes</div>
+          <p class="project-desc">Video quotes motivasi dengan animasi teks dinamis, efek partikel, dan musik latar yang harmonis menggunakan Alight Motion.</p>
+          <div class="project-tools">
+            <span class="project-tool">Alight Motion</span>
+            <span class="project-tool">CapCut</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+    <div class="lightbox-inner">
+      <div class="lightbox-placeholder" id="lightboxContent">
+        <i class="fas fa-image"></i>
+        <p style="color:var(--gray3);font-size:0.85rem;">Upload gambar karya Anda di sini.<br>Ganti <code style="color:var(--green);">project-img-placeholder</code> dengan tag <code style="color:var(--green);">&lt;img src="..."&gt;</code></p>
+      </div>
+      <div class="lightbox-title" id="lightboxTitle">—</div>
+    </div>
+  </div>
+
+  <footer class="footer">© 2026 Alfian Dwi Cahyo</footer>
+
+  <script>
+    const projects = [
+      { title: 'Poster Desain', icon: 'fas fa-palette' },
+      { title: 'Konten Video Kreatif', icon: 'fas fa-film' },
+      { title: 'Desain Thumbnail', icon: 'fas fa-vector-square' },
+      { title: 'Edit Video Quotes', icon: 'fas fa-photo-video' },
+    ];
+
+    function openLightbox(i) {
+      const p = projects[i];
+      document.getElementById('lightboxTitle').textContent = p.title;
+      document.getElementById('lightboxContent').innerHTML =
+        `<i class="${p.icon}" style="font-size:3rem;color:var(--green3);"></i>
+         <p style="color:var(--gray3);font-size:0.85rem;line-height:1.6;">Gambar untuk <strong style="color:var(--white);">${p.title}</strong><br>akan ditampilkan di sini setelah upload.</p>`;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (!e || e.target === document.getElementById('lightbox') || e.currentTarget.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox({ target: document.getElementById('lightbox') });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+      });
+    });
+  </script>
+</body>
+</html>

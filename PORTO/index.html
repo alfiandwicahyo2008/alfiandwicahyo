@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfian | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-name">Portfolio Alfian.</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active" data-key="nav_home">Home</a></li>
+      <li><a href="#about" class="nav-link" data-key="nav_about">About</a></li>
+      <li><a href="#skill" class="nav-link" data-key="nav_skill">Skill</a></li>
+      <li><a href="#contact" class="nav-link" data-key="nav_contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="lang-toggle" id="langToggle" onclick="toggleLang()">
+        <span class="lang-icon">🌐</span>
+        <span id="langLabel">EN</span>
+      </button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HOME SECTION ===== -->
+  <section class="section" id="home">
+    <div class="bg-blur"></div>
+    <div class="particles" id="particles"></div>
+    <div class="home-content animate-on-scroll">
+      <div class="home-tag" data-key="home_tag">Software Engineer & Network</div>
+      <h1 class="home-title" data-key="home_title">Welcome To My<br><span class="accent">Portfolio</span> Website</h1>
+      <p class="home-sub" data-key="home_sub">Alfian Dwi Cahyo — Fresh Graduate 2026</p>
+      <div class="home-cta">
+        <a href="#about" class="btn-primary" data-key="home_btn1">About Me</a>
+        <a href="#contact" class="btn-outline" data-key="home_btn2">Contact</a>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="section" id="about">
+    <div class="bg-blur"></div>
+    <div class="section-inner animate-on-scroll">
+      <h2 class="section-title center" data-key="about_title">Tentang Saya</h2>
+      <div class="about-grid">
+        <div class="about-left">
+          <div class="about-name-block">
+            <p class="about-hello" data-key="about_hello">Hello, I'm</p>
+            <h2 class="about-name">Alfian Dwi Cahyo</h2>
+            <p class="about-role" data-key="about_role">A Fresh Graduate 2026</p>
+          </div>
+          <p class="about-desc" data-key="about_desc">
+            Seorang lulusan SMK bidang Teknologi Informasi dengan jurusan Teknik Komputer Dan Jaringan yang memiliki minat besar pada dunia software engineer serta pengelolaan jaringan. Saya selalu tertarik untuk mencoba hal baru guna mengasah skill untuk memperluas wawasan dalam dunia software engineer, dan meningkatkan basic skill pada editing.
+          </p>
+          <div class="about-btns">
+            <a href="download cv.html" class="btn-primary" onclick="downloadCV(event)" data-key="about_cv">
+              <i class="fas fa-download"></i> Download CV
+            </a>
+            <a href="work-experience.html" class="btn-outline" data-key="about_work">
+              <i class="fas fa-briefcase"></i> Work Experience
+            </a>
+            <a href="certificates.html" class="btn-outline" data-key="about_cert">
+              <i class="fas fa-certificate"></i> Certificates
+            </a>
+          </div>
+        </div>
+        <div class="about-right">
+          <div class="photo-frame">
+            <div class="photo-inner">
+                <div class="photo-placeholder"></div>
+            <img src="WhatsApp Image 2026-05-12 at 07.34.11.jpeg" alt="Alfian Dwi Cahyo" class="about-photo" />
+
+            <div class="photo-deco"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILL SECTION ===== -->
+  <section class="section" id="skill">
+    <div class="bg-blur"></div>
+    <div class="section-inner animate-on-scroll">
+      <h2 class="section-title center" data-key="skill_title">Skills & Expertise</h2>
+
+      <!-- Network Skills -->
+      <div class="skill-block">
+        <div class="skill-block-header">
+          <i class="fas fa-network-wired"></i>
+          <h3 data-key="skill_net_title">Network & Infrastructure Mastery</h3>
+        </div>
+        <div class="skill-cards">
+          <div class="skill-card">
+            <div class="skill-card-icon"><i class="fas fa-bug"></i></div>
+            <h4 data-key="sk1_title">Troubleshooting</h4>
+            <p data-key="sk1_desc">Menganalisis dan mendiagnosis masalah pada jaringan secara sistematis, mengidentifikasi titik kegagalan koneksi, serta memberikan solusi cepat dan tepat untuk pemulihan sistem.</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-icon"><i class="fas fa-tools"></i></div>
+            <h4 data-key="sk2_title">Maintenance</h4>
+            <p data-key="sk2_desc">Melakukan pemeliharaan serta perawatan rutin pada perangkat keras dan lunak, termasuk update driver, pembersihan komponen, dan optimasi performa sistem komputer.</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-icon"><i class="fas fa-server"></i></div>
+            <h4 data-key="sk3_title">Network Configuration</h4>
+            <p data-key="sk3_desc">Mengkonfigurasi perangkat jaringan seperti router, switch, dan access point. Mampu menyeting IP Address, DHCP, DNS, dan koneksi LAN/WLAN sesuai kebutuhan.</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-icon"><i class="fas fa-shield-alt"></i></div>
+            <h4 data-key="sk4_title">Network Security</h4>
+            <p data-key="sk4_desc">Memahami dasar-dasar keamanan jaringan, penerapan firewall dasar, manajemen akses pengguna, serta pencegahan gangguan dari ancaman siber tingkat dasar.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editing Skills -->
+      <div class="skill-block">
+        <div class="skill-block-header">
+          <i class="fas fa-paint-brush"></i>
+          <h3 data-key="skill_edit_title">Creative Design & Editing Studio</h3>
+        </div>
+        <div class="skill-cards">
+          <div class="skill-card">
+            <div class="skill-card-icon"><i class="fas fa-film"></i></div>
+            <h4 data-key="sk5_title">Video Editing</h4>
+            <p data-key="sk5_desc">Menguasai dasar-dasar editing video, termasuk pemotongan klip, penambahan transisi, efek visual, color grading sederhana, dan penggabungan audio-video secara harmonis.</p>
+            <a href="projects video.html" class="skill-project-btn" data-key="sk5_project"><i class="fas"></i> Lihat Karya</a>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-icon"><i class="fas fa-vector-square"></i></div>
+            <h4 data-key="sk6_title">Desain Grafis</h4>
+            <p data-key="sk6_desc">Mampu membuat konten visual menarik, poster, thumbnail, dan desain media sosial menggunakan kombinasi warna, tipografi, dan komposisi yang estetik dan profesional.</p>
+            <a href="projects desain grafis.html" class="skill-project-btn" data-key="sk6_project"><i class="fas fa-eye"></i> Lihat Karya</a>
+          </div>
+        </div>
+
+        <!-- Apps Used -->
+        <div class="apps-section">
+          <h4 class="apps-title" data-key="apps_title">Aplikasi yang Digunakan</h4>
+          <div class="apps-grid">
+            <div class="app-item">
+              <img src="ALIGHT MOTION.png" alt="Alight Motion" width="60">
+              <span>Alight Motion</span>
+            </div>
+
+            <div class="app-item">
+              <img src="CAPCUT.jpg" alt="CapCut" width="60">
+              <span>CapCut</span>
+            </div>
+
+            <div class="app-item">
+              <img src="PIXELLAB.png" alt="PixelLab" width="60">
+              <span>PixelLab</span>
+            </div>
+
+            <div class="app-item">
+              <img src="PHIOTOSHOP.png" alt="Photoshop" width="60">
+              <span>Photoshop</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="section" id="contact">
+    <div class="bg-blur"></div>
+    <div class="section-inner animate-on-scroll">
+      <h2 class="section-title center" data-key="contact_title">Contact & Social Media</h2>
+      <div class="contact-grid">
+
+        <!-- Hubungi Saya -->
+        <div class="contact-col">
+          <h3 class="contact-sub" data-key="contact_reach"><i class="fas fa-paper-plane"></i> Hubungi Saya</h3>
+          <div class="contact-links">
+            <a href="https://mail.google.com/mail/?view=cm&to=alfiandwi15334@gmail.com" target="_blank" class="contact-item">
+              <div class="contact-logo gmail"><i class="fas fa-envelope"></i></div>
+              <div class="contact-info">
+                <span class="contact-label">Gmail</span>
+                <span class="contact-val">alfiandwi15334@gmail.com</span>
+              </div>
+              <i class="fas fa-external-link-alt contact-arrow"></i>
+            </a>
+            <a href="https://wa.me/qr/ZK3XE2ERVJJZO1" target="_blank" class="contact-item">
+              <div class="contact-logo wa"><i class="fab fa-whatsapp"></i></div>
+              <div class="contact-info">
+                <span class="contact-label">WhatsApp</span>
+                <span class="contact-val">08963915853</span>
+              </div>
+              <i class="fas fa-external-link-alt contact-arrow"></i>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="contact-item">
+              <div class="contact-logo linkedin"><i class="fab fa-linkedin-in"></i></div>
+              <div class="contact-info">
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-val" data-key="contact_linkedin_val">Alfian Dwi Cahyo</span>
+              </div>
+              <i class="fas fa-external-link-alt contact-arrow"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        <div class="contact-col">
+          <h3 class="contact-sub" data-key="contact_social"><i class="fas fa-hashtag"></i> Social Media</h3>
+          <div class="contact-links">
+            <a href="https://www.instagram.com/alfian.quoteser_?igsh=czFrcnJ5eTVtbWJl" target="_blank" class="contact-item">
+              <div class="contact-logo ig"><i class="fab fa-instagram"></i></div>
+              <div class="contact-info">
+                <span class="contact-label">Instagram</span>
+                <span class="contact-val">@alfian.quoteser_</span>
+              </div>
+              <i class="fas fa-external-link-alt contact-arrow"></i>
+            </a>
+            <a href="https://www.tiktok.com/@alfian.quoteser?_r=1&_t=ZS-96GMfeIHHjF" target="_blank" class="contact-item">
+              <div class="contact-logo tiktok"><i class="fab fa-tiktok"></i></div>
+              <div class="contact-info">
+                <span class="contact-label">TikTok</span>
+                <span class="contact-val">@alfian.quoteser</span>
+              </div>
+              <i class="fas fa-external-link-alt contact-arrow"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comment Section -->
+      <div class="comment-section animate-on-scroll">
+        <h3 class="comment-title" data-key="comment_title"><i class="fas fa-comments"></i> Tinggalkan Komentar</h3>
+        <div class="comment-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label data-key="form_name">Nama</label>
+              <input type="text" id="commenterName" placeholder="Masukkan nama..." />
+            </div>
+            <div class="form-group">
+              <label data-key="form_email">Email (opsional)</label>
+              <input type="email" id="commenterEmail" placeholder="email@example.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-key="form_msg">Pesan</label>
+            <textarea id="commentText" rows="4" placeholder="Tulis komentar atau pesan..."></textarea>
+          </div>
+          <button class="btn-primary" onclick="submitComment()" data-key="form_btn">
+            <i class="fas fa-paper-plane"></i> Kirim Komentar
+          </button>
+        </div>
+        <div class="comments-list" id="commentsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <span>© 2026 Alfian Dwi Cahyo</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
